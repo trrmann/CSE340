@@ -381,7 +381,9 @@ class PgDBConnection {
           if (typeof model.migrate === 'function') {
             await model.migrate();
           }
-          const hadData = await model.hasData();
+          // A model with `static seeded = false` (users) has no default data: skip the data step.
+          const seeded = ModelClass.seeded !== false;
+          const hadData = seeded ? await model.hasData() : true;
           if (!hadData) {
             for (const required of requires) {
               if (!(await new (modelFor.get(required))().hasData())) {
@@ -393,7 +395,7 @@ class PgDBConnection {
             await model.defaultLoad();
           }
           console.log(
-            `${order}. ${ModelClass.name} (${ModelClass.tableName}): Table ${hadTable ? 'already present' : 'created'}, Data ${hadData ? 'already present' : 'inserted'}`
+            `${order}. ${ModelClass.name} (${ModelClass.tableName}): Table ${hadTable ? 'already present' : 'created'}, Data ${!seeded ? 'not seeded' : hadData ? 'already present' : 'inserted'}`
           );
         }
       } catch (error) {

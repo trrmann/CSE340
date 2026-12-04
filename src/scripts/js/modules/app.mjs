@@ -54,6 +54,9 @@ class App {
     // Make NODE_ENV available to all templates
     this.app.use((_req, res, next) => {
       res.locals.NODE_ENV = this.nodeEnv;
+      // Defaults so error pages can render even when a request fails before the session/flash middleware
+      res.locals.isLoggedIn = false;
+      res.locals.flash = () => ({});
       next();
     });
     // Read form submissions (POST bodies)
@@ -72,6 +75,14 @@ class App {
     // Method override for deletes: HTML forms can only send GET or POST, so delete forms POST with
     // ?_method=DELETE and this middleware changes the method to DELETE before the routes run.
     this.app.use(methodOverride('_method'));
+    // Login state for every template. Must come after the session middleware above.
+    this.app.use((req, res, next) => {
+      res.locals.isLoggedIn = false;
+      if (req.session && req.session.user) {
+        res.locals.isLoggedIn = true;
+      }
+      next();
+    });
   }
 
   configureRoutes() {

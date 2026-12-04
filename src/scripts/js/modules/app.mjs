@@ -8,6 +8,10 @@ import { FlashMessages } from './library/flash.mjs';
 // Imported for its side effect: registers the project_category join table for provisioning.
 // Every model must be imported before the first query, or provisioning will skip its table.
 import './models/projectCategories.mjs';
+// Also registered for provisioning by import (roles has no controller; users is imported here too so
+// both tables are created on the first request even before the user routes are added).
+import './models/roles.mjs';
+import './models/users.mjs';
 import { Router } from './routes.mjs';
 import { HttpError } from './library/httpError.mjs';
 

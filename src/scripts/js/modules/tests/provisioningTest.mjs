@@ -16,8 +16,15 @@ import { TestResults } from './testResults.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(HERE, '../../../../..');
 const SCENARIO = path.join(HERE, 'provisioningScenario.mjs');
-const EXPECTED = { organization: 3, project: 15, category: 4, project_category: 23 };
-const ORDER = ['organization', 'project', 'category', 'project_category'];
+const EXPECTED = {
+  organization: 3,
+  project: 15,
+  category: 4,
+  project_category: 23,
+  roles: 2,
+  users: 0,
+};
+const ORDER = ['organization', 'project', 'category', 'project_category', 'roles', 'users'];
 
 export class ProvisioningTest {
   constructor() {
@@ -78,7 +85,10 @@ export class ProvisioningTest {
     );
     this.check(
       'fresh schema: every table created and loaded',
-      r.steps.every((s) => s.table_ === 'created' && s.data === 'inserted'),
+      r.steps.every(
+        (s) =>
+          s.table_ === 'created' && s.data === (s.table === 'users' ? 'not seeded' : 'inserted')
+      ),
       JSON.stringify(r.steps)
     );
     this.check(
@@ -106,26 +116,35 @@ export class ProvisioningTest {
     r = this.scenario('provision');
     this.check(
       'rerun: everything already present',
-      r.steps.length === 4 &&
-        r.steps.every((s) => s.table_ === 'already present' && s.data === 'already present'),
+      r.steps.length === ORDER.length &&
+        r.steps.every(
+          (s) =>
+            s.table_ === 'already present' &&
+            s.data === (s.table === 'users' ? 'not seeded' : 'already present')
+        ),
       JSON.stringify(r.steps)
     );
 
     r = this.scenario('structure');
     this.check(
-      'foreign keys: project->organization, project_category->project and ->category',
+      'foreign keys: project->organization, project_category->project and ->category, users->roles',
       JSON.stringify(r.foreignKeys) ===
         JSON.stringify([
           'project->organization:c',
           'project_category->category:c',
           'project_category->project:c',
+          'users->roles:a',
         ]),
       JSON.stringify(r.foreignKeys)
     );
     this.check(
       'indexes present',
       JSON.stringify(r.indexes) ===
-        JSON.stringify(['idx_project_category_category_id', 'idx_project_organization_id']),
+        JSON.stringify([
+          'idx_project_category_category_id',
+          'idx_project_organization_id',
+          'idx_users_role_id',
+        ]),
       JSON.stringify(r.indexes)
     );
 
@@ -262,6 +281,16 @@ export class ProvisioningTest {
           'SELECT * FROM ' +
             pg.escapeIdentifier(schema) +
             '.project_category WHERE $1::text IS NOT NULL ORDER BY 1, 2'
+        ),
+        roles: await q(
+          'SELECT * FROM ' +
+            pg.escapeIdentifier(schema) +
+            '.roles WHERE $1::text IS NOT NULL ORDER BY 1'
+        ),
+        users: await q(
+          'SELECT * FROM ' +
+            pg.escapeIdentifier(schema) +
+            '.users WHERE $1::text IS NOT NULL ORDER BY 1'
         ),
       };
     };

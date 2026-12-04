@@ -11,8 +11,10 @@ import { OrganizationsModel } from './../models/organizations.mjs';
 import { ProjectsModel } from './../models/projects.mjs';
 import { CategoriesModel } from './../models/categories.mjs';
 import './../models/projectCategories.mjs';
+import './../models/roles.mjs';
+import './../models/users.mjs';
 
-const TABLES = ['organization', 'project', 'category', 'project_category'];
+const TABLES = ['organization', 'project', 'category', 'project_category', 'roles', 'users'];
 const scenario = process.argv[2];
 const schema = process.env.DB_SCHEMA;
 const raw = new pg.Pool({

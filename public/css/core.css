@@ -201,6 +201,25 @@ a.card-link::after {
   background-color: #d1ecf1;
   border-color: #bee5eb;
 }
-.hiddenForm {
+/* Delete forms (P.1-P.3): a form spaced like a <p>, holding a button styled as a link */
+.delete-form {
+  margin: 1em 0;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: LinkText; /* the browser's own link color, the same as your plain <a> links */
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-button:hover,
+.link-button:focus-visible {
+  text-decoration-thickness: 2px;
+}
+.hidden {
   display: none;
 }

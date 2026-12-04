@@ -4,6 +4,7 @@ import { HomeController } from './controllers/index.mjs';
 import { OrganizationsController } from './controllers/organizations.mjs';
 import { ProjectsController } from './controllers/projects.mjs';
 import { CategoriesController } from './controllers/categories.mjs';
+import { UsersController } from './controllers/users.mjs';
 import { ErrorController } from './controllers/errors.mjs';
 
 class Router extends express.Router {
@@ -11,6 +12,7 @@ class Router extends express.Router {
   static #organizationsController = new OrganizationsController();
   static #projectsController = new ProjectsController();
   static #categoriesController = new CategoriesController();
+  static #usersController = new UsersController();
   static #errorController = new ErrorController();
   constructor() {
     super();
@@ -72,6 +74,19 @@ class Router extends express.Router {
       ProjectsController.validation,
       Router.#projectsController.processEditProjectForm
     );
+    // User registration routes
+    this.get('/register', Router.#usersController.showUserRegistrationForm);
+    this.post(
+      '/register',
+      UsersController.registrationValidation,
+      Router.#usersController.processUserRegistrationForm
+    );
+    // User login routes
+    this.get('/login', Router.#usersController.showLoginForm);
+    this.post('/login', UsersController.loginValidation, Router.#usersController.processLoginForm);
+    this.get('/logout', Router.#usersController.processLogout);
+    // Protected dashboard route
+    this.get('/dashboard', UsersController.requireLogin, Router.#usersController.showDashboard);
 
     // error handling routes
     this.get('/test-error', Router.#errorController.throwError500);

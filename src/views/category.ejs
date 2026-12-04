@@ -4,8 +4,9 @@
     <h1><%= category.name %></h1>
     <p>Service projects in this category.</p>
     <p><a href="/edit-category/<%= category.category_id %>">Edit Category</a></p>
-    <p><a href="#" onclick="document.getElementById('delete-form-<%= category.category_id %>').submit(); return false;">Delete Category</a></p>
-    <form id="delete-form-<%= category.category_id %>" action="/category/<%= category.category_id %>?_method=DELETE" method="POST" class="hiddenForm">
+    <form action="/category/<%= category.category_id %>?_method=DELETE" method="POST" class="delete-form"
+      onsubmit="return confirm('Delete this category? Its service projects are kept; they are only removed from it.');">
+      <button type="submit" class="link-button">Delete Category</button>
     </form>
   </section>
   <section class="projects-column">

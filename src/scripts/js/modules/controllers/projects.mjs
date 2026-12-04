@@ -146,11 +146,11 @@ class ProjectsController extends BaseController {
     try {
       await this.projectsModel.deleteProject(projectId);
       req.flash('success', `Service project '${title}' deleted successfully!`);
-      res.redirect('/projects');
+      res.redirect(303, '/projects');
     } catch (error) {
       console.error('Error deleting project:', error);
       req.flash('error', 'There was an error deleting the service project.');
-      res.redirect(`/project/${projectId}`);
+      res.redirect(303, `/project/${projectId}`);
     }
   };
 }

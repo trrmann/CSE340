@@ -65,7 +65,8 @@ class App {
       })
     );
     this.app.use(FlashMessages.middleware);
-    // allow method override for delete methods:  they will be sent as posts bust changed to delete as they will pass the delete as a query argument of _method.
+    // Method override for deletes: HTML forms can only send GET or POST, so delete forms POST with
+    // ?_method=DELETE and this middleware changes the method to DELETE before the routes run.
     this.app.use(methodOverride('_method'));
   }
 

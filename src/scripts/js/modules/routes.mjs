@@ -81,6 +81,12 @@ class Router extends express.Router {
       UsersController.registrationValidation,
       Router.#usersController.processUserRegistrationForm
     );
+    // User login routes
+    this.get('/login', Router.#usersController.showLoginForm);
+    this.post('/login', UsersController.loginValidation, Router.#usersController.processLoginForm);
+    this.get('/logout', Router.#usersController.processLogout);
+    // Protected dashboard route
+    this.get('/dashboard', UsersController.requireLogin, Router.#usersController.showDashboard);
 
     // error handling routes
     this.get('/test-error', Router.#errorController.throwError500);

@@ -148,11 +148,11 @@ class CategoriesController extends BaseController {
     try {
       await this.categoriesModel.deleteCategory(categoryId);
       req.flash('success', `Category '${name}' deleted successfully!`);
-      res.redirect('/categories');
+      res.redirect(303, '/categories');
     } catch (error) {
       console.error('Error deleting category:', error);
       req.flash('error', 'There was an error deleting the category.');
-      res.redirect(`/category/${categoryId}`);
+      res.redirect(303, `/category/${categoryId}`);
     }
   };
 }

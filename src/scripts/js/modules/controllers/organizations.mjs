@@ -108,21 +108,25 @@ class OrganizationsController extends BaseController {
     res.redirect(`/organization/${organizationId}`);
   };
 
-  processDeleteOrganization = async (req, res) => {
-    if (this.flashErrors(req)) {
-      return res.redirect('/organizations');
-    }
+  processDeleteOrganization = async (req, res, next) => {
     const organizationId = this.parseId(req.params.id);
-    const organizationName = await this.organizationsModel
-      .getOrganizationDetails(organizationId)
-      .then((org) => org?.name);
-    if (!organizationId || !organizationName) {
-      req.flash('error', 'Organization not found');
-      return res.redirect('/organizations');
+    if (!organizationId) {
+      return next(this.notFound('Organization Not Found'));
     }
-    await this.organizationsModel.deleteOrganization(Number(organizationId));
-    req.flash('success', `Organization '${organizationName}' deleted successfully!`);
-    res.redirect(`/organizations`);
+    const organization = await this.organizationsModel.getOrganizationDetails(organizationId);
+    if (!organization) {
+      return next(this.notFound('Organization Not Found'));
+    }
+    const { name } = organization;
+    try {
+      await this.organizationsModel.deleteOrganization(organizationId);
+      req.flash('success', `Organization '${name}' deleted successfully!`);
+      res.redirect(303, '/organizations');
+    } catch (error) {
+      console.error('Error deleting organization:', error);
+      req.flash('error', 'There was an error deleting the organization.');
+      res.redirect(303, `/organization/${organizationId}`);
+    }
   };
 }
 

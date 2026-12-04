@@ -4,6 +4,7 @@ import { HomeController } from './controllers/index.mjs';
 import { OrganizationsController } from './controllers/organizations.mjs';
 import { ProjectsController } from './controllers/projects.mjs';
 import { CategoriesController } from './controllers/categories.mjs';
+import { UsersController } from './controllers/users.mjs';
 import { ErrorController } from './controllers/errors.mjs';
 
 class Router extends express.Router {
@@ -11,6 +12,7 @@ class Router extends express.Router {
   static #organizationsController = new OrganizationsController();
   static #projectsController = new ProjectsController();
   static #categoriesController = new CategoriesController();
+  static #usersController = new UsersController();
   static #errorController = new ErrorController();
   constructor() {
     super();
@@ -71,6 +73,13 @@ class Router extends express.Router {
       '/edit-project/:id',
       ProjectsController.validation,
       Router.#projectsController.processEditProjectForm
+    );
+    // User registration routes
+    this.get('/register', Router.#usersController.showUserRegistrationForm);
+    this.post(
+      '/register',
+      UsersController.registrationValidation,
+      Router.#usersController.processUserRegistrationForm
     );
 
     // error handling routes

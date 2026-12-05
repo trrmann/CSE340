@@ -2,7 +2,9 @@
 <main class="content-split">
   <section class="intro-block">
     <h1><%= title %></h1>
-    <p><a href="/new-project">Add a New Service Project</a></p>
+    <%_ if (user && user.role_name === 'admin') { _%>
+      <p><a href="/new-project">Add a New Service Project</a></p>
+    <%_ } _%>
   </section>
 
   <section class="card-grid vertical-stack">

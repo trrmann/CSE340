@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<main class="single-column">
+  <h1><%= title %></h1>
+  <div class="table-scroll">
+    <table class="data-table">
+      <caption>Every registered account and its role</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email (Username)</th>
+          <th scope="col">Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <%_ users.forEach(account => { _%>
+        <tr>
+          <td><%= account.name %></td>
+          <td><%= account.email %></td>
+          <td><%= account.role_name || 'none' %></td>
+        </tr>
+        <%_ }); _%>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="/dashboard">Back to dashboard</a></p>
+</main>
+<%- include('partials/footer') %>

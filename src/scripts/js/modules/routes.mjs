@@ -5,6 +5,7 @@ import { OrganizationsController } from './controllers/organizations.mjs';
 import { ProjectsController } from './controllers/projects.mjs';
 import { CategoriesController } from './controllers/categories.mjs';
 import { UsersController } from './controllers/users.mjs';
+import { VolunteersController } from './controllers/volunteers.mjs';
 import { ErrorController } from './controllers/errors.mjs';
 
 const { requireLogin, requireRole } = UsersController;
@@ -15,6 +16,7 @@ class Router extends express.Router {
   static #projectsController = new ProjectsController();
   static #categoriesController = new CategoriesController();
   static #usersController = new UsersController();
+  static #volunteersController = new VolunteersController();
   static #errorController = new ErrorController();
   constructor() {
     super();
@@ -139,6 +141,18 @@ class Router extends express.Router {
     this.get('/dashboard', requireLogin, Router.#usersController.showDashboard);
     // Admin only: list of registered users (W05 assignment)
     this.get('/users', requireRole('admin', '/dashboard'), Router.#usersController.showUsersPage);
+
+    // Volunteering (W06): logged-in users add or remove their own sign-up for a project
+    this.post(
+      '/project/:id/volunteer',
+      requireLogin,
+      Router.#volunteersController.processVolunteer
+    );
+    this.delete(
+      '/project/:id/volunteer',
+      requireLogin,
+      Router.#volunteersController.processRemoveVolunteer
+    );
 
     // error handling routes
     this.get('/test-error', Router.#errorController.throwError500);

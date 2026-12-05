@@ -4,11 +4,13 @@
     <h1><%= organizationDetails.name %></h1>
     <img src="/images/<%= organizationDetails.logo_filename %>" alt="<%= organizationDetails.name %> logo" class="card-logo">
     <p><%= organizationDetails.description %></p>
+    <%_ if (user && user.role_name === 'admin') { _%>
     <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit Organization</a></p>
     <form action="/organization/<%= organizationDetails.organization_id %>?_method=DELETE" method="POST" class="delete-form"
       onsubmit="return confirm('Delete this organization<%= projects.length > 0 ? ' and all of its service projects' : '' %>?');">
       <button type="submit" class="link-button">Delete Organization<%= projects.length > 0 ? ' and Sponsored Projects' : '' %></button>
     </form>
+    <%_ } _%>
   </section>
   <section class="projects-column">
     <h2>Service Projects</h2>

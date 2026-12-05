@@ -27,7 +27,7 @@ class RolesModel extends PgDBConnection {
     await this.executeQuery({ querySQLPath: 'truncateRoles.sql' });
     return true;
   }
-  /** Also empties users: every registered account is deleted. */
+  /** Also empties users and project_volunteer: every registered account and sign-up is deleted. */
   async cascadeTruncate() {
     await this.executeQuery({ querySQLPath: 'cascadeTruncateRoles.sql' });
     return true;

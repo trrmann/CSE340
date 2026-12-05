@@ -72,24 +72,24 @@ class ProjectsModel extends PgDBConnection {
     await this.executeQuery({ querySQLPath: 'defaultLoadProject.sql' });
     return true;
   }
-  /** Fails while project_category references project; use cascadeTruncate or PgDBConnection.truncateAll(). */
+  /** Fails while project_category or project_volunteer references project; use cascadeTruncate or PgDBConnection.truncateAll(). */
   async truncate() {
     await this.executeQuery({ querySQLPath: 'truncateProject.sql' });
     return true;
   }
-  /** Also empties project_category. */
+  /** Also empties project_category and project_volunteer. */
   async cascadeTruncate() {
     await this.executeQuery({ querySQLPath: 'cascadeTruncateProject.sql' });
     return true;
   }
-  /** Drop project_category first (or use PgDBConnection.dropAll(), which drops in the right order). */
+  /** Drop project_category and project_volunteer first (or use PgDBConnection.dropAll(), which drops in the right order). */
   async drop() {
     await this.executeQuery({ querySQLPath: 'dropProject.sql' });
     return true;
   }
 }
 
-// Order 2: references organization (order 1); project_category (order 4) references it.
+// Order 2: references organization (order 1); project_category (order 4) and project_volunteer (order 7) reference it.
 PgDBConnection.registerProvisioner(2, ProjectsModel);
 
 /**

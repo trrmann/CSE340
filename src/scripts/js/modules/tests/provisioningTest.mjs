@@ -23,8 +23,19 @@ const EXPECTED = {
   project_category: 23,
   roles: 2,
   users: 0,
+  project_volunteer: 0,
 };
-const ORDER = ['organization', 'project', 'category', 'project_category', 'roles', 'users'];
+const ORDER = [
+  'organization',
+  'project',
+  'category',
+  'project_category',
+  'roles',
+  'users',
+  'project_volunteer',
+];
+/** Tables with no default data: provisioning reports them as 'not seeded'. */
+const UNSEEDED = ['users', 'project_volunteer'];
 
 export class ProvisioningTest {
   constructor() {
@@ -87,7 +98,8 @@ export class ProvisioningTest {
       'fresh schema: every table created and loaded',
       r.steps.every(
         (s) =>
-          s.table_ === 'created' && s.data === (s.table === 'users' ? 'not seeded' : 'inserted')
+          s.table_ === 'created' &&
+          s.data === (UNSEEDED.includes(s.table) ? 'not seeded' : 'inserted')
       ),
       JSON.stringify(r.steps)
     );
@@ -120,19 +132,21 @@ export class ProvisioningTest {
         r.steps.every(
           (s) =>
             s.table_ === 'already present' &&
-            s.data === (s.table === 'users' ? 'not seeded' : 'already present')
+            s.data === (UNSEEDED.includes(s.table) ? 'not seeded' : 'already present')
         ),
       JSON.stringify(r.steps)
     );
 
     r = this.scenario('structure');
     this.check(
-      'foreign keys: project->organization, project_category->project and ->category, users->roles',
+      'foreign keys: project->organization, project_category->project and ->category, project_volunteer->project and ->users, users->roles',
       JSON.stringify(r.foreignKeys) ===
         JSON.stringify([
           'project->organization:c',
           'project_category->category:c',
           'project_category->project:c',
+          'project_volunteer->project:c',
+          'project_volunteer->users:c',
           'users->roles:a',
         ]),
       JSON.stringify(r.foreignKeys)
@@ -143,6 +157,7 @@ export class ProvisioningTest {
         JSON.stringify([
           'idx_project_category_category_id',
           'idx_project_organization_id',
+          'idx_project_volunteer_project_id',
           'idx_users_role_id',
         ]),
       JSON.stringify(r.indexes)
@@ -291,6 +306,11 @@ export class ProvisioningTest {
           'SELECT * FROM ' +
             pg.escapeIdentifier(schema) +
             '.users WHERE $1::text IS NOT NULL ORDER BY 1'
+        ),
+        project_volunteer: await q(
+          'SELECT * FROM ' +
+            pg.escapeIdentifier(schema) +
+            '.project_volunteer WHERE $1::text IS NOT NULL ORDER BY 1, 2'
         ),
       };
     };

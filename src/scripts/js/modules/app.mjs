@@ -57,6 +57,7 @@ class App {
       // Defaults so error pages can render even when a request fails before the session/flash middleware
       res.locals.isLoggedIn = false;
       res.locals.flash = () => ({});
+      res.locals.user = null;
       next();
     });
     // Read form submissions (POST bodies)
@@ -81,6 +82,7 @@ class App {
       if (req.session && req.session.user) {
         res.locals.isLoggedIn = true;
       }
+      res.locals.user = req.session.user || null;
       next();
     });
   }

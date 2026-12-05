@@ -6,12 +6,14 @@
       Sponsored by
       <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
     </p>
-    <p><a href="/assign-categories/<%= project.project_id %>">Update Categories</a></p>
-    <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-    <form action="/project/<%= project.project_id %>?_method=DELETE" method="POST" class="delete-form"
-      onsubmit="return confirm('Delete this service project?');">
-      <button type="submit" class="link-button">Delete Project</button>
-    </form>
+        <%_ if (user && user.role_name === 'admin') { _%>
+          <p><a href="/assign-categories/<%= project.project_id %>">Update Categories</a></p>
+          <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+          <form action="/project/<%= project.project_id %>?_method=DELETE" method="POST" class="delete-form"
+            onsubmit="return confirm('Delete this service project?');">
+            <button type="submit" class="link-button">Delete Project</button>
+          </form>
+        <%_ } _%>
   </section>
   <section class="projects-column">
     <div class="card">

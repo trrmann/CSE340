@@ -5,7 +5,9 @@
     <p>Here are a few of our partner organizations:</p>
   </section>
 
+  <%_ if (user && user.role_name === 'admin') { _%>
   <p><a href="/new-organization">Add a new organization</a></p>
+  <%_ } _%>
 
   <section class="card-grid">
     <%_ organizations.forEach(organization => { _%>

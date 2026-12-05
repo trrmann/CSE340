@@ -1,8 +1,11 @@
 <%- include('partials/header') %>
-<main>
+<main class="single-column">
   <h1><%= title %></h1>
   <h2>Dashboard</h2>
   <p>Name: <%= name %></p>
   <p>Username: <%= email %></p>
+  <%_ if (user && user.role_name === 'admin') { _%>
+  <p><a href="/users">View all registered users</a></p>
+  <%_ } _%>
 </main>
 <%- include('partials/footer') %>

@@ -2,6 +2,7 @@ import bcrypt from 'bcrypt';
 import { body } from 'express-validator';
 import { BaseController } from '../library/baseController.mjs';
 import { UsersModel } from '../models/users.mjs';
+import { ProjectVolunteersModel } from '../models/projectVolunteers.mjs';
 
 class UsersController extends BaseController {
   /** Server-side validation for the registration form. Limits match the users table. */
@@ -77,9 +78,13 @@ class UsersController extends BaseController {
     };
 
   /** The model is passed in (tests can pass a fake); the default is the real model. */
-  constructor({ usersModel = new UsersModel() } = {}) {
+  constructor({
+    usersModel = new UsersModel(),
+    projectVolunteersModel = new ProjectVolunteersModel(),
+  } = {}) {
     super();
     this.usersModel = usersModel;
+    this.projectVolunteersModel = projectVolunteersModel;
   }
 
   // ----- Part 3: registration -----
@@ -159,9 +164,18 @@ class UsersController extends BaseController {
 
   // ----- Part 4: dashboard (protected by requireLogin) -----
 
-  showDashboard = (req, res) => {
+  showDashboard = async (req, res) => {
     const user = req.session.user;
-    res.render('dashboard', { title: 'Dashboard', name: user.name, email: user.email });
+    // W06: the projects this user volunteers for, each with a Remove button on the page
+    const volunteerProjects = await this.projectVolunteersModel.getProjectsByVolunteer(
+      user.user_id
+    );
+    res.render('dashboard', {
+      title: 'Dashboard',
+      name: user.name,
+      email: user.email,
+      volunteerProjects,
+    });
   };
 
   // ----- Part 6 (assignment): users page (protected by requireRole('admin', '/dashboard')) -----

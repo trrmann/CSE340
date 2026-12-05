@@ -13,8 +13,17 @@ import { CategoriesModel } from './../models/categories.mjs';
 import './../models/projectCategories.mjs';
 import './../models/roles.mjs';
 import './../models/users.mjs';
+import './../models/projectVolunteers.mjs';
 
-const TABLES = ['organization', 'project', 'category', 'project_category', 'roles', 'users'];
+const TABLES = [
+  'organization',
+  'project',
+  'category',
+  'project_category',
+  'roles',
+  'users',
+  'project_volunteer',
+];
 const scenario = process.argv[2];
 const schema = process.env.DB_SCHEMA;
 const raw = new pg.Pool({
@@ -135,14 +144,15 @@ try {
       await new ProjectsModel().getAllProjects();
       break;
     case 'missingDataPrereq':
-      await sql(`TRUNCATE ${quoted}.project_category, ${quoted}.project, ${quoted}.category,
-                 ${quoted}.organization RESTART IDENTITY`);
+      await sql(`TRUNCATE ${quoted}.project_volunteer, ${quoted}.project_category, ${quoted}.project,
+                 ${quoted}.category, ${quoted}.organization RESTART IDENTITY`);
       OrganizationsModel.prototype.defaultLoad = async () => true; // "forgets" to load organizations
       await new ProjectsModel().getAllProjects();
       break;
     case 'missingTablePrereq':
       await sql(
-        `DROP TABLE IF EXISTS ${quoted}.project_category, ${quoted}.project, ${quoted}.organization`
+        `DROP TABLE IF EXISTS ${quoted}.project_volunteer, ${quoted}.project_category,
+         ${quoted}.project, ${quoted}.organization`
       );
       OrganizationsModel.prototype.hasTable = async () => true; // claims to exist but does not
       OrganizationsModel.prototype.hasData = async () => true;

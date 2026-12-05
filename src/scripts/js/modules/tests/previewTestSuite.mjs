@@ -27,6 +27,9 @@ export class PreviewTestSuite {
       { path: '/new-organization', name: 'New Organization', type: 'page' },
       { path: '/new-project', name: 'New Project', type: 'page' },
       { path: '/new-category', name: 'New Category', type: 'page' },
+      // W05: public account pages (protected pages such as /dashboard and /users redirect, so they are left out)
+      { path: '/register', name: 'Register', type: 'page' },
+      { path: '/login', name: 'Login', type: 'page' },
     ],
 
     // Lighthouse thresholds

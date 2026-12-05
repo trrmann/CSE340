@@ -6,14 +6,27 @@
       Sponsored by
       <a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a>
     </p>
-        <%_ if (user && user.role_name === 'admin') { _%>
-          <p><a href="/assign-categories/<%= project.project_id %>">Update Categories</a></p>
-          <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
-          <form action="/project/<%= project.project_id %>?_method=DELETE" method="POST" class="delete-form"
-            onsubmit="return confirm('Delete this service project?');">
-            <button type="submit" class="link-button">Delete Project</button>
-          </form>
-        <%_ } _%>
+    <%_ if (isLoggedIn) { _%>
+    <%_ if (isVolunteering) { _%>
+    <p class="volunteer-status">You are volunteering for this project.</p>
+    <form action="/project/<%= project.project_id %>/volunteer?_method=DELETE" method="POST" class="action-form">
+      <input type="hidden" name="returnTo" value="project">
+      <button type="submit" class="link-button">Remove me as a volunteer</button>
+    </form>
+    <%_ } else { _%>
+    <form action="/project/<%= project.project_id %>/volunteer" method="POST" class="action-form">
+      <button type="submit" class="link-button">Volunteer for this project</button>
+    </form>
+    <%_ } _%>
+    <%_ } _%>
+    <%_ if (user && user.role_name === 'admin') { _%>
+    <p><a href="/assign-categories/<%= project.project_id %>">Update Categories</a></p>
+    <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>
+    <form action="/project/<%= project.project_id %>?_method=DELETE" method="POST" class="delete-form"
+      onsubmit="return confirm('Delete this service project?');">
+      <button type="submit" class="link-button">Delete Project</button>
+    </form>
+    <%_ } _%>
   </section>
   <section class="projects-column">
     <div class="card">
@@ -23,13 +36,13 @@
       </p>
       <p><strong>Location:</strong> <%= project.location %></p>
       <p><%= project.description %></p>
-<%_ if (categories.length > 0) { _%>
-<ul class="tag-list">
-  <%_ categories.forEach(category => { _%>
-  <li><a class="tag" href="/category/<%= category.category_id %>"><%= category.name %></a></li>
-  <%_ }); _%>
-</ul>
-<%_ } _%>
+      <%_ if (categories.length > 0) { _%>
+      <ul class="tag-list">
+        <%_ categories.forEach(category => { _%>
+        <li><a class="tag" href="/category/<%= category.category_id %>"><%= category.name %></a></li>
+        <%_ }); _%>
+      </ul>
+      <%_ } _%>
     </div>
   </section>
 </main>

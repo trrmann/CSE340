@@ -7,6 +7,7 @@
 -- -------------------------------------------------------------
 -- Drop existing tables (children first, because of foreign keys)
 -- -------------------------------------------------------------
+DROP TABLE IF EXISTS project_volunteer;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS project_category;
@@ -149,3 +150,18 @@ CREATE TABLE users (
 
 -- Foreign keys are not indexed automatically in PostgreSQL; this speeds up the roles join
 CREATE INDEX idx_users_role_id ON users(role_id);
+
+
+-- -------------------------------------------------------------
+-- Volunteer sign-ups (W06: many-to-many users <-> projects)
+-- Users sign up on the site; there is no sample data.
+-- -------------------------------------------------------------
+CREATE TABLE project_volunteer (
+    user_id INTEGER NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    project_id INTEGER NOT NULL REFERENCES project(project_id) ON DELETE CASCADE,
+    signed_up_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (user_id, project_id)
+);
+
+-- The primary key already indexes lookups by user_id; this one speeds up lookups by project_id
+CREATE INDEX idx_project_volunteer_project_id ON project_volunteer(project_id);

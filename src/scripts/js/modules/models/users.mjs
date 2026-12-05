@@ -72,18 +72,24 @@ class UsersModel extends PgDBConnection {
   async defaultLoad() {
     return true;
   }
-  /** Deletes every registered account. Nothing references users, so a plain truncate is safe. */
+  /** Fails while project_volunteer references users; use cascadeTruncate or PgDBConnection.truncateAll(). */
   async truncate() {
     await this.executeQuery({ querySQLPath: 'truncateUsers.sql' });
     return true;
   }
+  /** Deletes every registered account and also empties project_volunteer (every sign-up). */
+  async cascadeTruncate() {
+    await this.executeQuery({ querySQLPath: 'cascadeTruncateUsers.sql' });
+    return true;
+  }
+  /** Drop project_volunteer first (or use PgDBConnection.dropAll(), which drops in the right order). */
   async drop() {
     await this.executeQuery({ querySQLPath: 'dropUsers.sql' });
     return true;
   }
 }
 
-// Order 6 (last): references roles (order 5).
+// Order 6: references roles (order 5); project_volunteer (order 7) references it.
 PgDBConnection.registerProvisioner(6, UsersModel);
 
 /**

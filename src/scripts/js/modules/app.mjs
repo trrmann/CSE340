@@ -12,6 +12,8 @@ import './models/projectCategories.mjs';
 // both tables are created on the first request even before the user routes are added).
 import './models/roles.mjs';
 import './models/users.mjs';
+// W06: volunteer sign-ups (references users and project, so it is provisioned last)
+import './models/projectVolunteers.mjs';
 import { Router } from './routes.mjs';
 import { HttpError } from './library/httpError.mjs';
 

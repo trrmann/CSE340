@@ -223,3 +223,35 @@ a.card-link::after {
 .hidden {
   display: none;
 }
+
+/* One column at every width. laptop.css turns a plain <main> into two grid columns (made for the home page
+   and its logo); a class beats the element selector, so pages that are one stacked column opt out with this. */
+.single-column {
+  display: block;
+}
+
+/* A table wider than the screen (long emails on a phone) scrolls inside this box, not the whole page */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* Data tables (registered users page) */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.data-table caption {
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.data-table th,
+.data-table td {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  text-align: left;
+}
+.data-table th {
+  background-color: #f4f4f4;
+}

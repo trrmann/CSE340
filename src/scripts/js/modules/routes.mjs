@@ -137,6 +137,8 @@ class Router extends express.Router {
     this.post('/login', UsersController.loginValidation, Router.#usersController.processLoginForm);
     this.get('/logout', Router.#usersController.processLogout);
     this.get('/dashboard', requireLogin, Router.#usersController.showDashboard);
+    // Admin only: list of registered users (W05 assignment)
+    this.get('/users', requireRole('admin', '/dashboard'), Router.#usersController.showUsersPage);
 
     // error handling routes
     this.get('/test-error', Router.#errorController.throwError500);

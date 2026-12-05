@@ -6,7 +6,7 @@
     <div class="form-group">
       <%_ categories.forEach(category => { _%>
       <div class="checkbox-row">
-        <input type="checkbox" id="category-<%= category.category_id %>" name="categoryIds" value="<%= category.category_id %>"<%= assignedCategories.some(ac => ac.category_id === category.category_id) ? ' checked' : '' %>>
+        <input type="checkbox" id="category-<%= category.category_id %>" name="categoryIds[]" value="<%= category.category_id %>"<%= assignedCategories.some(ac => ac.category_id === category.category_id) ? ' checked' : '' %>>
         <label for="category-<%= category.category_id %>"><%= category.name %></label>
       </div>
       <%_ }); _%>

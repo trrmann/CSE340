@@ -7,5 +7,39 @@
   <%_ if (user && user.role_name === 'admin') { _%>
   <p><a href="/users">View all registered users</a></p>
   <%_ } _%>
+
+  <h2>My Volunteer Projects</h2>
+  <%_ if (volunteerProjects.length === 0) { _%>
+  <p>You have not volunteered for any projects yet. <a href="/projects">Browse service projects</a></p>
+  <%_ } else { _%>
+  <div class="table-scroll">
+    <table class="data-table">
+      <caption>Service projects you are signed up for</caption>
+      <thead>
+        <tr>
+          <th scope="col">Project</th>
+          <th scope="col">Date</th>
+          <th scope="col">Organization</th>
+          <th scope="col"><span class="visually-hidden">Remove</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%_ volunteerProjects.forEach(project => { _%>
+        <tr>
+          <td><a href="/project/<%= project.project_id %>"><%= project.title %></a></td>
+          <td><%= project.project_date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></td>
+          <td><a href="/organization/<%= project.organization_id %>"><%= project.organization_name %></a></td>
+          <td>
+            <form action="/project/<%= project.project_id %>/volunteer?_method=DELETE" method="POST" class="inline-form">
+              <input type="hidden" name="returnTo" value="dashboard">
+              <button type="submit" class="link-button" aria-label="Remove me from <%= project.title %>">Remove</button>
+            </form>
+          </td>
+        </tr>
+        <%_ }); _%>
+      </tbody>
+    </table>
+  </div>
+  <%_ } _%>
 </main>
 <%- include('partials/footer') %>

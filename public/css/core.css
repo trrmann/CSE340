@@ -255,3 +255,24 @@ a.card-link::after {
 .data-table th {
   background-color: #f4f4f4;
 }
+
+/* Volunteer controls (W06): forms that hold one link-styled button */
+.action-form {
+  margin: 1em 0;
+}
+.inline-form {
+  margin: 0;
+}
+.volunteer-status {
+  font-weight: bold;
+}
+
+/* Text for screen readers only (for example the dashboard table's Remove column heading) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

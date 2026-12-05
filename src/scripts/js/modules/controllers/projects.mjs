@@ -3,6 +3,7 @@ import { BaseController } from '../library/baseController.mjs';
 import { ProjectsModel } from '../models/projects.mjs';
 import { CategoriesModel } from '../models/categories.mjs';
 import { OrganizationsModel } from '../models/organizations.mjs';
+import { ProjectVolunteersModel } from '../models/projectVolunteers.mjs';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -43,11 +44,13 @@ class ProjectsController extends BaseController {
     projectsModel = new ProjectsModel(),
     categoriesModel = new CategoriesModel(),
     organizationsModel = new OrganizationsModel(),
+    projectVolunteersModel = new ProjectVolunteersModel(),
   } = {}) {
     super();
     this.projectsModel = projectsModel;
     this.categoriesModel = categoriesModel;
     this.organizationsModel = organizationsModel;
+    this.projectVolunteersModel = projectVolunteersModel;
   }
 
   showProjectsPage = async (_req, res) => {
@@ -63,8 +66,13 @@ class ProjectsController extends BaseController {
       return next(this.notFound('Project Not Found'));
     }
     const categories = await this.categoriesModel.getCategoriesByProjectId(projectId);
+    // W06: only a logged-in user can be volunteering; logged out, the page shows no volunteer controls
+    const user = req.session.user;
+    const isVolunteering = user
+      ? await this.projectVolunteersModel.isVolunteering(user.user_id, projectId)
+      : false;
     const title = project.title;
-    res.render('project', { title, project, categories });
+    res.render('project', { title, project, categories, isVolunteering });
   };
 
   showNewProjectForm = async (_req, res) => {
